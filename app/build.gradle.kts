@@ -26,7 +26,7 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("boolean", "FIREBASE_CONFIGURED", hasFirebaseConfig.toString())
-        buildConfigField("String", "ADMIN_EMAIL", "\"Johnny18boyfck@gmail.com\"")
+        buildConfigField("String", "ADMIN_EMAIL", "\"ex4ample46@gmail.com\"")
         buildConfigField("String", "DRIVE_FOLDER_NAME", "\"AuraStore_APKs\"")
     }
 

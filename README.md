@@ -17,8 +17,8 @@ A premium, ultra-smooth **frosted-glass (glassmorphism) Android App Store** buil
   - Handles Google Drive's large-file virus-scan confirmation HTML/cookie flow internally.
   - Validates APK ZIP magic bytes before launching Android's native `FileProvider` package installer.
 - **Google Sign-In via Firebase + Invisible Admin Panel:**
-  - Only **`Johnny18boyfck@gmail.com`** sees the **Admin** tab and controls. For every other email, the Admin tab and badges are completely invisible.
-  - Server-side protection included in [`firestore.rules`](firestore.rules) checking `request.auth.token.email.lower() == 'johnny18boyfck@gmail.com'`.
+  - Only **`ex4ample46@gmail.com`** sees the **Admin** tab and controls. For every other email, the Admin tab and badges are completely invisible.
+  - Server-side protection included in [`firestore.rules`](firestore.rules) checking `request.auth.token.email.lower() == 'ex4ample46@gmail.com'`.
 - **Admin Studio (100% In-App Google Drive Upload):**
   - Pick any `.apk` right from your phone using the Android file picker.
   - **Auto-parses APK metadata** on-device (`PackageManager.getPackageArchiveInfo()`): App Name, Package Name, Version Name/Code, Min SDK, Size, and embedded icon preview.
@@ -63,16 +63,16 @@ Every push to `main` automatically builds an installable debug APK via [`.github
 1. Firebase Console → **Firestore Database** → **Create database** (production mode).
 2. Open **Rules** tab and paste the contents of [`firestore.rules`](firestore.rules) → **Publish**.
 
-This guarantees **only `Johnny18boyfck@gmail.com`** can create, edit, hide, or delete apps.
+This guarantees **only `ex4ample46@gmail.com`** can create, edit, hide, or delete apps.
 
 ### 4. Enable Google Drive API (for Admin In-App APK Uploads)
 1. Go to [Google Cloud Console](https://console.cloud.google.com/) and select the **same project** created by Firebase.
 2. Navigate to **APIs & Services** → **Library** → search **Google Drive API** → click **Enable**.
 3. Navigate to **OAuth consent screen**:
    - Ensure the scope `https://www.googleapis.com/auth/drive.file` is added (it is non-sensitive and lets AuraStore access only the APK files/folder it creates!).
-   - If the app is in Testing mode, add **`Johnny18boyfck@gmail.com`** under **Test users**.
+   - If the app is in Testing mode, add **`ex4ample46@gmail.com`** under **Test users**.
 
-That's it! Sign in inside AuraStore with `Johnny18boyfck@gmail.com`, open the **Admin** tab, tap **Link** next to Google Drive, pick an APK, and publish!
+That's it! Sign in inside AuraStore with `ex4ample46@gmail.com`, open the **Admin** tab, tap **Link** next to Google Drive, pick an APK, and publish!
 
 ---
 

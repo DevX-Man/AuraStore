@@ -209,7 +209,7 @@ fun AuraStoreRoot(
                                 )
 
                                 StoreTab.ADMIN -> {
-                                    // Admin tab is ONLY accessible to Johnny18boyfck@gmail.com
+                                    // Admin tab is ONLY accessible to ex4ample46@gmail.com
                                     if (AdminConfig.isAdmin(currentUser.email)) {
                                         AdminScreen(
                                             session = currentUser,
