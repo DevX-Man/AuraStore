@@ -31,14 +31,51 @@ jobs:
           if [ -n "$GOOGLE_SERVICES_JSON" ]; then
             echo "$GOOGLE_SERVICES_JSON" > app/google-services.json
             echo "Firebase google-services.json restored from GitHub Secret."
+            echo "FIREBASE_ENABLED=true" >> "$GITHUB_ENV"
           else
             echo "No GOOGLE_SERVICES_JSON secret set — building with Preview Mode enabled."
+            echo "FIREBASE_ENABLED=false" >> "$GITHUB_ENV"
+          fi
+
+      - name: Restore fixed signing keystore from secrets (optional)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/aurastore.jks"
+            echo "AURASTORE_KEYSTORE_PATH=$RUNNER_TEMP/aurastore.jks" >> "$GITHUB_ENV"
+            echo "Fixed signing keystore restored."
+          else
+            echo "No KEYSTORE_BASE64 secret set — using default runner debug keystore."
           fi
 
       - name: Build Debug APK
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
+
+      - name: Print APK Signing Fingerprint to Summary
+        run: |
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          CERT_INFO=$(keytool -printcert -jarfile "$APK" 2>/dev/null || true)
+          {
+            echo "### AuraStore Build Summary"
+            echo "- **Firebase configured:** \`${FIREBASE_ENABLED}\`"
+            echo "- **APK path:** \`$APK\`"
+            echo ""
+            echo "#### APK Signing Fingerprints (for Firebase Console)"
+            echo '```'
+            echo "$CERT_INFO" | grep -E "SHA1:|SHA256:" || echo "Unavailable"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Cleanup temporary keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/aurastore.jks"
 
       - name: Upload AuraStore APK Artifact
         uses: actions/upload-artifact@v4

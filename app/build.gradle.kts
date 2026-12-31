@@ -30,9 +30,33 @@ android {
         buildConfigField("String", "DRIVE_FOLDER_NAME", "\"AuraStore_APKs\"")
     }
 
+    val keystorePath = System.getenv("AURASTORE_KEYSTORE_PATH")
+    val keystorePassword = System.getenv("KEYSTORE_PASSWORD")
+    val keystoreAlias = System.getenv("KEY_ALIAS")
+    val keystoreKeyPassword = System.getenv("KEY_PASSWORD")
+    val hasCustomKeystore = !keystorePath.isNullOrBlank() &&
+        file(keystorePath).exists() &&
+        !keystorePassword.isNullOrBlank() &&
+        !keystoreAlias.isNullOrBlank() &&
+        !keystoreKeyPassword.isNullOrBlank()
+
+    signingConfigs {
+        if (hasCustomKeystore) {
+            create("fixed") {
+                storeFile = file(keystorePath!!)
+                storePassword = keystorePassword
+                keyAlias = keystoreAlias
+                keyPassword = keystoreKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (hasCustomKeystore) {
+                signingConfig = signingConfigs.getByName("fixed")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -41,6 +65,9 @@ android {
         debug {
             applicationIdSuffix = ""
             isDebuggable = true
+            if (hasCustomKeystore) {
+                signingConfig = signingConfigs.getByName("fixed")
+            }
         }
     }
 
