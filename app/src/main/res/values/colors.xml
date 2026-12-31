@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="obsidian_bg">#060812</color>
+    <color name="aurora_cyan">#22D3EE</color>
+    <color name="aurora_indigo">#6366F1</color>
+    <color name="aurora_violet">#A855F7</color>
+    <color name="aurora_emerald">#34D399</color>
+    <color name="ic_launcher_background">#080B18</color>
+</resources>

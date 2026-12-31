@@ -1,0 +1,28 @@
+# Gradle & Android
+*.iml
+.gradle/
+local.properties
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+build/
+app/build/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Signing keys (NEVER commit keystores)
+*.jks
+*.keystore
+keystore.properties
+
+# Firebase config — keep example committed, ignore real keys if private
+# Uncomment the next line if you want to keep your google-services.json out of git:
+# app/google-services.json
+
+# OS
+.DS_Store
+Thumbs.db

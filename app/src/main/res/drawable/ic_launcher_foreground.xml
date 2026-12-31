@@ -1,0 +1,55 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Frosted glass outer hexagon badge -->
+    <path
+        android:pathData="M54,23 L78,37 L78,71 L54,85 L30,71 L30,37 Z"
+        android:strokeWidth="2.2"
+        android:fillAlpha="0.22">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="30"
+                android:startY="23"
+                android:endX="78"
+                android:endY="85"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#FFFFFFFF" />
+                <item android:offset="1.0" android:color="#22D3EE" />
+            </gradient>
+        </aapt:attr>
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:startX="30"
+                android:startY="23"
+                android:endX="78"
+                android:endY="85"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#EEFFFFFF" />
+                <item android:offset="0.5" android:color="#9922D3EE" />
+                <item android:offset="1.0" android:color="#AA818CF8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Glowing stylized "A" / store play prism -->
+    <path android:pathData="M43,66 L54,38 L65,66 L59.2,66 L54,51.8 L48.8,66 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="43"
+                android:startY="38"
+                android:endX="65"
+                android:endY="66"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#67E8F9" />
+                <item android:offset="0.55" android:color="#FFFFFF" />
+                <item android:offset="1.0" android:color="#C4B5FD" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Center sparkle bar -->
+    <path
+        android:pathData="M48,59 L60,59 L58.4,63 L49.6,63 Z"
+        android:fillColor="#22D3EE" />
+</vector>
